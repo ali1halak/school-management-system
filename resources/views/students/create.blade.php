@@ -1,0 +1,32 @@
+<x-app-layout>
+    <x-slot name="header">
+        <h1 class="text-lg font-extrabold text-slate-900">إضافة طالب</h1>
+    </x-slot>
+
+    <div class="mx-auto max-w-2xl">
+        <nav class="mb-4 flex items-center gap-2 text-sm text-slate-500">
+            <a href="{{ route('students.index') }}" class="hover:text-brand-600">الطلاب</a>
+            <span>/</span>
+            <span class="font-semibold text-slate-700">تسجيل طالب جديد</span>
+        </nav>
+
+        <div class="rounded-xl border border-slate-200 bg-white shadow-sm">
+            <div class="border-b border-slate-200 px-6 py-4">
+                <h2 class="text-lg font-extrabold text-slate-900">بيانات الطالب</h2>
+            </div>
+
+            <form method="POST" action="{{ route('students.store') }}">
+                @csrf
+
+                <div class="space-y-5 p-6">
+                    @include('students._form')
+                </div>
+
+                <div class="flex items-center justify-end gap-3 border-t border-slate-200 bg-slate-50 px-6 py-4">
+                    <a href="{{ route('students.index') }}" class="rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50">إلغاء</a>
+                    <button type="submit" class="rounded-md bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700">حفظ الطالب</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</x-app-layout>
